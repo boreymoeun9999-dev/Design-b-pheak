@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCafé - Healthy Sip, Happy Life</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f2f9f3',
+                            100: '#e2f3e5',
+                            200: '#c5e7cc',
+                            300: '#99d4a4',
+                            400: '#68b877',
+                            500: '#4CAF50', // Primary Green
+                            600: '#3b8e3f',
+                            700: '#317135',
+                            800: '#2a5a2d',
+                            900: '#234a26',
+                        },
+                        earth: {
+                            50: '#fbf9f6',
+                            100: '#f4ede4',
+                            200: '#e5d7c4',
+                            300: '#d0b99c',
+                            400: '#ba9773',
+                            500: '#a67c52', // Warm coffee brown
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'Kantumruy Pro', 'sans-serif'],
+                        heading: ['Poppins', 'Kantumruy Pro', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Transitions */
+        .page-transition {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4CAF50;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b8e3f;
+        }
+
+        /* Language Switcher CSS Engine */
+        html[lang="en"] .lang-kh { display: none !important; }
+        html[lang="kh"] .lang-en { display: none !important; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-zinc-900 dark:text-stone-100 font-sans transition-colors duration-300">
+
+    <!-- Top Promo Ribbon Bar -->
+    <div class="bg-brand-600 text-white text-center py-1.5 px-4 text-xs font-medium tracking-wide flex justify-between items-center z-50 relative">
+        <span class="mx-auto flex items-center gap-2">
+            <i class="fa-solid fa-leaf animate-bounce"></i>
+            <span class="lang-en">Get 15% off your first online order! Use Promo Code: <strong>HEALTHYSIP</strong></span>
+            <span class="lang-kh">ទទួលបានការបញ្ចុះតម្លៃ 15% សម្រាប់ការកុម្ម៉ង់លើកដំបូងរបស់អ្នក! Code: <strong>HEALTHYSIP</strong></span>
+        </span>
+    </div>
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md shadow-sm transition-all duration-300 border-b border-stone-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo Section -->
+            <a href="#" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+                <div class="relative w-12 h-12 bg-brand-100 dark:bg-brand-900/30 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                    <!-- Coffee Cup SVG with Leaf Detail -->
+                    <svg class="w-7 h-7 text-brand-600 dark:text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 2v2M10 2v2M14 2v2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Small Green Leaf Badge Overlay -->
+                        <path d="M12 12c0-3 2-4 4-4s1 3-2 4-2 0-2 0z" fill="currentColor" stroke="none" class="text-brand-500 animate-pulse"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold font-heading tracking-wide text-zinc-900 dark:text-white flex items-center gap-1">
+                        Nutri<span class="text-brand-600 dark:text-brand-400">Café</span>
+                    </h1>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 -mt-1 font-semibold lang-en">Healthy Sip, Happy Life</p>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 -mt-1 font-semibold lang-kh">ក្រេបកាហ្វេសុខភាព ជីវិតរីករាយ</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="hidden md:flex items-center gap-5 lg:gap-8">
+                <button onclick="navigateTo('home')" class="nav-link text-stone-600 dark:text-stone-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors text-sm py-2 px-1 border-b-2 border-transparent active-nav" id="nav-home">
+                    <span class="lang-en">Home</span><span class="lang-kh">ទំព័រដើម</span>
+                </button>
+                <button onclick="navigateTo('about')" class="nav-link text-stone-600 dark:text-stone-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors text-sm py-2 px-1 border-b-2 border-transparent" id="nav-about">
+                    <span class="lang-en">About Us</span><span class="lang-kh">អំពីយើង</span>
+                </button>
+                <button onclick="navigateTo('products')" class="nav-link text-stone-600 dark:text-stone-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors text-sm py-2 px-1 border-b-2 border-transparent" id="nav-products">
+                    <span class="lang-en">Healthy Menu</span><span class="lang-kh">ម៉ឺនុយសុខភាព</span>
+                </button>
+                <button onclick="navigateTo('ai-advisor')" class="nav-link text-stone-600 dark:text-stone-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors text-sm py-2 px-1 border-b-2 border-transparent flex items-center gap-1" id="nav-ai-advisor">
+                    <span class="lang-en">✨ AI Advisor</span><span class="lang-kh">✨ AI ណែនាំ</span>
+                </button>
+                <button onclick="navigateTo('promo')" class="nav-link text-stone-600 dark:text-stone-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors text-sm py-2 px-1 border-b-2 border-transparent" id="nav-promo">
+                    <span class="lang-en">Offers</span><span class="lang-kh">ការបញ្ចុះតម្លៃ</span>
+                </button>
+                <button onclick="navigateTo('contact')" class="nav-link text-stone-600 dark:text-stone-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors text-sm py-2 px-1 border-b-2 border-transparent" id="nav-contact">
+                    <span class="lang-en">Contact</span><span class="lang-kh">ទំនាក់ទំនង</span>
+                </button>
+            </nav>
+
+            <!-- Utility Controls -->
+            <div class="flex items-center gap-3 lg:gap-4">
+                
+                <!-- Language Switcher Button -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-200 dark:border-zinc-700 bg-stone-100 hover:bg-stone-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-stone-700 dark:text-stone-300 transition-colors text-xs font-bold" aria-label="Toggle Language">
+                    <i class="fa-solid fa-globe text-brand-500"></i>
+                    <span class="lang-en">KH</span>
+                    <span class="lang-kh">EN</span>
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleDarkMode()" class="p-2.5 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-stone-700 dark:text-stone-300 transition-colors" aria-label="Toggle Dark Mode">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Shopping Bag System -->
+                <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/20 dark:hover:bg-brand-900/40 text-brand-700 dark:text-brand-400 transition-colors">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+
+                <!-- Call to Action order now desktop -->
+                <button onclick="navigateTo('products')" class="hidden lg:flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-full shadow-md shadow-brand-500/20 hover:shadow-brand-500/40 transition-all transform hover:-translate-y-0.5 text-sm">
+                    <span class="lang-en">Order Now</span><span class="lang-kh">កុម្ម៉ង់ឥឡូវនេះ</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+
+                <!-- Mobile Menu Hamburger Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-stone-700 dark:text-stone-300 transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Menu overlay slider -->
+        <div id="mobile-nav" class="hidden md:hidden border-t border-stone-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-4 space-y-2 animate-fade-in-down">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left py-2.5 px-4 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 text-stone-800 dark:text-stone-200 hover:text-brand-600 dark:hover:text-brand-400 font-medium text-sm flex items-center gap-3">
+                <i class="fa-solid fa-house text-brand-500 w-5"></i> 
+                <span class="lang-en">Home</span><span class="lang-kh">ទំព័រដើម</span>
+            </button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="w-full text-left py-2.5 px-4 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 text-stone-800 dark:text-stone-200 hover:text-brand-600 dark:hover:text-brand-400 font-medium text-sm flex items-center gap-3">
+                <i class="fa-solid fa-circle-info text-brand-500 w-5"></i> 
+                <span class="lang-en">About Us</span><span class="lang-kh">អំពីយើង</span>
+            </button>
+            <button onclick="navigateTo('products'); toggleMobileMenu()" class="w-full text-left py-2.5 px-4 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 text-stone-800 dark:text-stone-200 hover:text-brand-600 dark:hover:text-brand-400 font-medium text-sm flex items-center gap-3">
+                <i class="fa-solid fa-mug-hot text-brand-500 w-5"></i> 
+                <span class="lang-en">Healthy Menu</span><span class="lang-kh">ម៉ឺនុយសុខភាព</span>
+            </button>
+            <button onclick="navigateTo('ai-advisor'); toggleMobileMenu()" class="w-full text-left py-2.5 px-4 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 text-stone-800 dark:text-stone-200 hover:text-brand-600 dark:hover:text-brand-400 font-medium text-sm flex items-center gap-3">
+                <i class="fa-solid fa-wand-magic-sparkles text-brand-500 w-5"></i> 
+                <span class="lang-en">✨ AI Advisor</span><span class="lang-kh">✨ AI ណែនាំ</span>
+            </button>
+            <button onclick="navigateTo('promo'); toggleMobileMenu()" class="w-full text-left py-2.5 px-4 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 text-stone-800 dark:text-stone-200 hover:text-brand-600 dark:hover:text-brand-400 font-medium text-sm flex items-center gap-3">
+                <i class="fa-solid fa-tags text-brand-500 w-5"></i> 
+                <span class="lang-en">Offers</span><span class="lang-kh">ការបញ្ចុះតម្លៃ</span>
+            </button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="w-full text-left py-2.5 px-4 rounded-xl hover:bg-brand-50 dark:hover:bg-zinc-800 text-stone-800 dark:text-stone-200 hover:text-brand-600 dark:hover:text-brand-400 font-medium text-sm flex items-center gap-3">
+                <i class="fa-solid fa-envelope text-brand-500 w-5"></i> 
+                <span class="lang-en">Contact</span><span class="lang-kh">ទំនាក់ទំនង</span>
+            </button>
+            <div class="pt-4 border-t border-stone-100 dark:border-zinc-800">
+                <button onclick="navigateTo('products'); toggleMobileMenu()" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-center shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="lang-en">Order Online</span><span class="lang-kh">កុម្ម៉ង់តាមអនឡាញ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN PAGE CONTAINER -->
+    <main class="min-h-screen">
+
+        <!-- ============================================ -->
+        <!-- 1. HOME PAGE -->
+        <!-- ============================================ -->
+        <section id="page-home" class="page-section page-transition">
+            
+            <!-- Hero Banner Section -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-brand-50 to-stone-50 dark:from-zinc-950 dark:to-zinc-900 py-16 sm:py-24">
+                <!-- Decorative background elements -->
+                <div class="absolute inset-0 z-0 opacity-10 dark:opacity-5">
+                    <svg class="w-full h-full" fill="none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <defs>
+                            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100" height="100" fill="url(#grid)"/>
+                    </svg>
+                </div>
+                
+                <!-- Floating Decorative Leaves -->
+                <div class="absolute top-10 left-[10%] w-12 h-12 text-brand-300 dark:text-brand-800 opacity-60 animate-bounce" style="animation-duration: 4s;">
+                    <i class="fa-solid fa-leaf text-4xl"></i>
+                </div>
+                <div class="absolute bottom-16 right-[8%] w-16 h-16 text-brand-300 dark:text-brand-800 opacity-60 animate-bounce" style="animation-duration: 6s;">
+                    <i class="fa-solid fa-leaf text-5xl"></i>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Hero Info Column -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-brand-300 text-xs sm:text-sm font-semibold tracking-wide">
+                                <i class="fa-solid fa-star text-amber-500 animate-spin" style="animation-duration: 8s;"></i>
+                                <span class="lang-en">Premium Organic Coffee & Wellness Blends</span>
+                                <span class="lang-kh">កាហ្វេដែលមានសុខភាពល្អ និងថាមពលធម្មជាតិ</span>
+                            </span>
+                            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-stone-900 dark:text-white leading-tight">
+                                <span class="lang-en">Healthy Sip,<br class="hidden sm:inline"> Happy Life.</span>
+                                <span class="lang-kh">ក្រេបកាហ្វេសុខភាព<br class="hidden sm:inline"> ជីវិតរីករាយ។</span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto lg:mx-0 font-medium">
+                                <span class="lang-en">Enjoy nutrient-rich coffee crafted to energize your body and mind naturally. We transform your daily ritual with organic vitamins, superfoods, and premium extracts.</span>
+                                <span class="lang-kh">រីករាយជាមួយកាហ្វេដែលសម្បូរទៅដោយសារធាតុចិញ្ចឹម ដើម្បីផ្តល់ថាមពលដល់រាងកាយ និងចិត្តរបស់អ្នកដោយធម្មជាតិ។ យើងបំប្លែងទម្លាប់ប្រចាំថ្ងៃរបស់អ្នកជាមួយវីតាមីនសរីរាង្គ។</span>
+                            </p>
+                            
+                            <!-- Action CTA Buttons -->
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                                <button onclick="navigateTo('products')" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-full shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 hover:scale-105 transition-all flex items-center justify-center gap-3">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                    <span class="lang-en">Order Now</span>
+                                    <span class="lang-kh">កុម្ម៉ង់ឥឡូវនេះ (Order Now)</span>
+                                </button>
+                                <button onclick="navigateTo('ai-advisor')" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-zinc-800 border-2 border-brand-200 dark:border-zinc-700 hover:border-brand-500 hover:dark:border-brand-400 text-stone-800 dark:text-stone-100 font-bold rounded-full hover:bg-brand-50/50 dark:hover:bg-zinc-700/50 hover:scale-105 transition-all flex items-center justify-center gap-3">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-brand-500"></i>
+                                    <span class="lang-en">Try AI Advisor</span>
+                                    <span class="lang-kh">សាកល្បង AI ជំនួយការសុខភាព</span>
+                                </button>
+                            </div>
+
+                            <!-- Trust Badge stats -->
+                            <div class="grid grid-cols-3 gap-4 pt-8 border-t border-stone-200 dark:border-zinc-800 max-w-lg mx-auto lg:mx-0">
+                                <div class="text-center lg:text-left">
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">100%</p>
+                                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-en">Organic</p>
+                                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-kh">ធម្មជាតិពិតៗ</p>
+                                </div>
+                                <div class="text-center lg:text-left border-x border-stone-200 dark:border-zinc-800 px-2">
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">0%</p>
+                                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-en">Chemicals</p>
+                                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-kh">សារធាតុគីមី</p>
+                                </div>
+                                <div class="text-center lg:text-left">
+                                    <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">15k+</p>
+                                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-en">Happy Guests</p>
+                                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-kh">អតិថិជនសប្បាយចិត្ត</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Graphic Image Frame -->
+                        <div class="lg:col-span-5 relative">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-brand-500 to-emerald-400 rounded-[2.5rem] blur opacity-30 dark:opacity-20 animate-pulse" style="animation-duration: 5s;"></div>
+                            <div class="relative bg-white dark:bg-zinc-800 p-3 rounded-[2.5rem] shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=800" alt="NutriCafé Premium Coffee" class="w-full h-[350px] sm:h-[450px] object-cover rounded-[2rem] transition-transform duration-700 hover:scale-[1.02]">
+                                
+                                <!-- Hovering dynamic pill on hero -->
+                                <div class="absolute -bottom-6 -left-6 bg-white dark:bg-zinc-800 p-4 rounded-2xl shadow-xl flex items-center gap-3 border border-brand-50 dark:border-zinc-700">
+                                    <div class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center text-brand-600">
+                                        <i class="fa-solid fa-heart-pulse text-xl animate-beat"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-stone-500 dark:text-stone-400 font-semibold lang-en">Energy & Focus</p>
+                                        <p class="text-xs text-stone-500 dark:text-stone-400 font-semibold lang-kh">បង្កើនថាមពល</p>
+                                        <p class="text-sm font-bold text-stone-900 dark:text-white lang-en">100% Certified</p>
+                                        <p class="text-sm font-bold text-stone-900 dark:text-white lang-kh">សរីរាង្គ 100%</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Floating star coupon pill -->
+                                <div class="absolute -top-6 -right-4 bg-amber-500 text-white p-3.5 rounded-full shadow-lg flex items-center justify-center flex-col w-16 h-16 animate-bounce">
+                                    <span class="text-[10px] font-bold uppercase lang-en">From</span>
+                                    <span class="text-[10px] font-bold uppercase lang-kh">តំលៃ</span>
+                                    <span class="text-base font-extrabold leading-none">$2.99</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY CHOOSE NUTRICAFÉ SECTION -->
+            <div class="py-16 bg-white dark:bg-zinc-950">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Why Choose Us?</span>
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ហេតុអ្វីជ្រើសរើសយើង?</span>
+                        <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-en">The NutriCafé Standard</h3>
+                        <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-kh">លក្ខណៈពិសេសរបស់ NutriCafé</h3>
+                        <p class="text-stone-600 dark:text-stone-400 mt-3 font-medium lang-en">We do not just sell coffee. We offer a healthy transformation and a conscious daily lifestyle upgrade.</p>
+                        <p class="text-stone-600 dark:text-stone-400 mt-3 font-medium lang-kh">យើងមិនត្រឹមតែលក់កាហ្វេទេ ប៉ុន្តែយើងលក់នូវសុខភាព និងការផ្លាស់ប្តូររបៀបរស់នៅប្រចាំថ្ងៃរបស់អ្នក។</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="bg-brand-50/50 dark:bg-zinc-900/50 p-8 rounded-2xl border border-brand-100 dark:border-zinc-800 transition-all hover:-translate-y-2 hover:shadow-xl group">
+                            <div class="w-14 h-14 bg-brand-500 text-white rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-brand-500/20 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-stone-900 dark:text-white mt-6 mb-3 lang-en">100% Organic</h4>
+                            <h4 class="text-xl font-bold text-stone-900 dark:text-white mt-6 mb-3 lang-kh">គ្រឿងផ្សំធម្មជាតិពិតៗ</h4>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed lang-en">We source strictly organic, premium Arabica coffee beans and natural components. Zero chemical pesticides or artificial sugars are added.</p>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed lang-kh">យើងជ្រើសរើសយកតែគ្រាប់កាហ្វេសរីរាង្គ (Organic Coffee Beans) និងគ្រឿងផ្សំធម្មជាតិពិតៗ គ្មានសាធាតុគីមី ឬស្ករសិប្បនិម្មិត។</p>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-brand-50/50 dark:bg-zinc-900/50 p-8 rounded-2xl border border-brand-100 dark:border-zinc-800 transition-all hover:-translate-y-2 hover:shadow-xl group">
+                            <div class="w-14 h-14 bg-emerald-500 text-white rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-briefcase-medical"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-stone-900 dark:text-white mt-6 mb-3 lang-en">Nutrient Infused</h4>
+                            <h4 class="text-xl font-bold text-stone-900 dark:text-white mt-6 mb-3 lang-kh">បន្ថែមវីតាមីន និងសារធាតុចិញ្ចឹម</h4>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed lang-en">Every recipe is intelligently infused with active supplements such as Marine Collagen, pure MCT Oil, L-Theanine, and powerful medicinal mushrooms.</p>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed lang-kh">រាល់កាហ្វេនីមួយៗត្រូវបានផ្សំឡើងជាមួយសារធាតុបំប៉នដូចជា Collagen, MCT Oil, L-Theanine និងផ្សិតឱសថជាច្រើនមុខទៀត។</p>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-brand-50/50 dark:bg-zinc-900/50 p-8 rounded-2xl border border-brand-100 dark:border-zinc-800 transition-all hover:-translate-y-2 hover:shadow-xl group">
+                            <div class="w-14 h-14 bg-amber-500 text-white rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-stone-900 dark:text-white mt-6 mb-3 lang-en">Exquisite Flavor</h4>
+                            <h4 class="text-xl font-bold text-stone-900 dark:text-white mt-6 mb-3 lang-kh">រសជាតិឈ្ងុយឆ្ងាញ់ឥតខ្ចោះ</h4>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed lang-en">Health does not mean compromising on flavor. We preserve the bold, rich aroma, and traditional premium characteristics of artisanal barista coffee.</p>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed lang-kh">ទោះបីជាបន្ថែមសារធាតុចិញ្ចឹម ក៏យើងរក្សាបាននូវរសជាតិកាហ្វេដ៏ឈ្ងុយឆ្ងាញ់ ក្រអូបឈ្ងុយឈ្ងប់ និងដិតកម្រិតបុរាណ។</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURED PRODUCTS (BEST SELLERS) -->
+            <div class="py-16 bg-stone-50 dark:bg-zinc-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                        <div>
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Our Best Sellers</span>
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ពេញនិយមជាងគេ</span>
+                            <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-en">Customer Favorites</h3>
+                            <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-kh">ភេសជ្ជៈលក់ដាច់បំផុត</h3>
+                        </div>
+                        <button onclick="navigateTo('products')" class="text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 font-bold text-sm flex items-center gap-2 mt-4 md:mt-0 transition-colors group">
+                            <span class="lang-en">View Full Menu</span><span class="lang-kh">មើលមុខម្ហូបទាំងអស់</span>
+                            <i class="fa-solid fa-chevron-right transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- Hot Best Seller Products Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="best-sellers-grid">
+                        <!-- Dynamic best sellers will be inserted here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMOTIONAL BANNER SECTION -->
+            <div class="py-12 bg-gradient-to-r from-brand-600 to-emerald-700 text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="text-center lg:text-left space-y-2">
+                        <span class="bg-amber-500 text-stone-900 text-xs font-black uppercase px-3 py-1 rounded-full lang-en">Club Offers</span>
+                        <span class="bg-amber-500 text-stone-900 text-xs font-black uppercase px-3 py-1 rounded-full lang-kh">ប្រូម៉ូសិនពិសេសប្រចាំខែ</span>
+                        <h4 class="text-2xl sm:text-3xl font-extrabold font-heading lang-en">NutriCafé Club Members Enjoy Up to 30% Off!</h4>
+                        <h4 class="text-2xl sm:text-3xl font-extrabold font-heading lang-kh">សមាជិក NutriCafé Club ទទួលបានការបញ្ចុះតម្លៃរហូតដល់ ៣០%!</h4>
+                        <p class="text-brand-100 text-sm max-w-xl lang-en">Join our free loyalty program today to claim health points, unlock direct savings, and get free premium gifts.</p>
+                        <p class="text-brand-100 text-sm max-w-xl lang-kh">ចុះឈ្មោះដោយសេរីនៅថ្ងៃនេះ ដើម្បីរីករាយជាមួយកាហ្វេសុខភាព ព្រមទាំងទទួលបានពិន្ទុប្តូរយករង្វាន់ឥតគិតថ្លៃ។</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                        <button onclick="navigateTo('promo')" class="px-8 py-3.5 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold rounded-full transition-transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span class="lang-en">Join Club Free</span><span class="lang-kh">ចុះឈ្មោះជាសមាជិក</span>
+                        </button>
+                        <button onclick="navigateTo('products')" class="px-8 py-3.5 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold rounded-full transition-transform hover:scale-105 flex items-center justify-center gap-2">
+                            <span class="lang-en">Explore Offers</span><span class="lang-kh">ស្វែងរកការបញ្ចុះតម្លៃ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TESTIMONIALS SECTION -->
+            <div class="py-16 bg-white dark:bg-zinc-950">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Testimonials</span>
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">មតិយោបល់អតិថិជន</span>
+                        <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-en">What Our Customers Say</h3>
+                        <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-kh">តើអតិថិជននិយាយអ្វីខ្លះពីយើង?</h3>
+                        <p class="text-stone-600 dark:text-stone-400 mt-2 text-sm lang-en">Real feedback from genuine health-conscious coffee enthusiasts.</p>
+                        <p class="text-stone-600 dark:text-stone-400 mt-2 text-sm lang-kh">សំឡេងពិតពីអ្នកដែលស្រលាញ់សុខភាព និងកាហ្វេជារៀងរាល់ថ្ងៃ។</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Testimonial 1 -->
+                        <div class="bg-stone-50 dark:bg-zinc-900 p-6 rounded-2xl relative border border-stone-100 dark:border-zinc-800 shadow-sm flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="flex text-amber-500 gap-1 text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed italic lang-en">
+                                    "I used to get bad jitters and headaches after drinking standard coffee. But since switching to NutriCafé's MCT Keto Latte, I feel clear, fully charged, and energetic without any crashes!"
+                                </p>
+                                <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed italic lang-kh">
+                                    "ខ្ញុំធ្លាប់តែឈឺក្បាលក្រោយពីផឹកកាហ្វេធម្មតា ប៉ុន្តែចាប់តាំងពីផឹក Coffee MCT Oil របស់ NutriCafé មក ខ្ញុំមានអារម្មណ៍ថាស្វាង និងមានកម្លាំងពេញមួយថ្ងៃ ថែមទាំងមិនញ័រទ្រូងទៀតផង!"
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 mt-6 pt-4 border-t border-stone-200/60 dark:border-zinc-800">
+                                <div class="w-11 h-11 bg-brand-200 rounded-full overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Sok Sreyny" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-stone-900 dark:text-white text-sm lang-en">Sok Sreyny</h5>
+                                    <h5 class="font-bold text-stone-900 dark:text-white text-sm lang-kh">សុខ ស្រីនី</h5>
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400 lang-en">Layout Designer</p>
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400 lang-kh">អ្នករចនា Layout</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="bg-stone-50 dark:bg-zinc-900 p-6 rounded-2xl relative border border-stone-100 dark:border-zinc-800 shadow-sm flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="flex text-amber-500 gap-1 text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed italic lang-en">
+                                    "The Ceremonial Matcha Protein Boost is exceptional! Sweetened naturally with low-glycemic coconut sugar, it is perfect after my gym sessions. The cozy eco-friendly cafe environment is highly inspiring."
+                                </p>
+                                <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed italic lang-kh">
+                                    "Matcha Protein របស់ទីនេះពិតជាពិសេសមែនទែន! ផ្អែមល្មមដោយប្រើស្ករដូង ហើយជួយបង្គ្រប់ជាតិប្រូតេអ៊ីនក្រោយពេលហាត់ប្រាណរួច។ ហាងស្អាត បរិយាកាសធម្មជាតិ សាកសមបំផុតសំរាប់អ្នកធ្វើការ។"
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 mt-6 pt-4 border-t border-stone-200/60 dark:border-zinc-800">
+                                <div class="w-11 h-11 bg-brand-200 rounded-full overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Ly Chamroeun" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-stone-900 dark:text-white text-sm lang-en">Ly Chamroeun</h5>
+                                    <h5 class="font-bold text-stone-900 dark:text-white text-sm lang-kh">លី ចំរើន</h5>
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400 lang-en">Gym Coach</p>
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400 lang-kh">គ្រូបង្វឹកកាយសម្ព័ន្ធ</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="bg-stone-50 dark:bg-zinc-900 p-6 rounded-2xl relative border border-stone-100 dark:border-zinc-800 shadow-sm flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="flex text-amber-500 gap-1 text-sm">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half"></i>
+                                </div>
+                                <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed italic lang-en">
+                                    "I love the brand story! It makes daily coffee a truly nurturing ritual. Their Chaga Mocha works wonders for my brain fog and gives me incredible cognitive clarity during long meetings."
+                                </p>
+                                <p class="text-stone-600 dark:text-stone-300 text-sm leading-relaxed italic lang-kh">
+                                    "បេសកកម្មរបស់ហាងពិតជាមានន័យណាស់ គឺជួយបំប្លែងកាហ្វេប្រចាំថ្ងៃទៅជាសុខភាពល្អ។ រសជាតិឡាតេផ្សិត Chaga គឺឈ្ងុយប្លែក និងជួយឱ្យខួរក្បាលស្រឡះល្អក្នុងការគិតការងារ។ ណែនាំឱ្យសាកល្បង!"
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 mt-6 pt-4 border-t border-stone-200/60 dark:border-zinc-800">
+                                <div class="w-11 h-11 bg-brand-200 rounded-full overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Chan Theary" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-stone-900 dark:text-white text-sm lang-en">Chan Theary</h5>
+                                    <h5 class="font-bold text-stone-900 dark:text-white text-sm lang-kh">ចាន់ ធារី</h5>
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400 lang-en">Startup Founder</p>
+                                    <p class="text-[11px] text-stone-500 dark:text-stone-400 lang-kh">ស្ថាបនិកសហគ្រាសតូច</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSTAGRAM STYLE HEALTHY CAFÉ GALLERY -->
+            <div class="py-16 bg-stone-50 dark:bg-zinc-900/60 border-t border-b border-stone-100 dark:border-zinc-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">NutriCafé Lifestyle</span>
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ជីវិតរស់នៅបែប NutriCafé</span>
+                        <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-en">Our Aesthetic Gallery</h3>
+                        <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white mt-2 lang-kh">វិចិត្រសាលរូបភាពដ៏ស្រស់ស្អាត</h3>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm mt-1 lang-en">Share your wellness moments on Instagram with hashtag @NutriCafé</p>
+                        <p class="text-stone-500 dark:text-stone-400 text-sm mt-1 lang-kh">ចែករំលែកសកម្មភាពរបស់អ្នកនៅលើ Instagram ដោយប្រើ Tag @NutriCafé</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="relative overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=400" alt="Coffee aesthetic" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <i class="fa-brands fa-instagram text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=400" alt="Healthy breakfast" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <i class="fa-brands fa-instagram text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=400" alt="Green interior" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <i class="fa-brands fa-instagram text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="relative overflow-hidden rounded-2xl shadow-sm group aspect-square">
+                            <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=400" alt="Refreshing matcha drink" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <i class="fa-brands fa-instagram text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEWSLETTER SECTION -->
+            <div class="py-16 bg-white dark:bg-zinc-950">
+                <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+                    <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-regular fa-paper-plane animate-pulse"></i>
+                    </div>
+                    <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white lang-en">Get Weekly Health Tips & Promo Codes</h3>
+                    <h3 class="text-3xl font-extrabold font-heading text-stone-900 dark:text-white lang-kh">ទទួលបានអត្ថបទសុខភាព និងការផ្តល់ជូនពិសេស</h3>
+                    <p class="text-stone-600 dark:text-stone-400 text-sm max-w-lg mx-auto lang-en">Subscribe to our premium organic newsletter for self-brewing tutorials, special wellness articles, and members-only discounts.</p>
+                    <p class="text-stone-600 dark:text-stone-400 text-sm max-w-lg mx-auto lang-kh">ចុះឈ្មោះសម្រាប់ព្រឹត្តិបត្រព័ត៌មានរបស់យើង ដើម្បីទទួលបានរូបមន្តធ្វើកាហ្វេសុខភាពដោយខ្លួនឯង និងព័ត៌មានការបញ្ចុះតម្លៃថ្មីៗមុនគេបង្អស់។</p>
+                    <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2">
+                        <input type="email" id="newsletter-email" required class="flex-grow px-5 py-3.5 bg-stone-100 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm">
+                        <button type="submit" class="px-7 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-md flex items-center justify-center gap-2">
+                            <span class="lang-en">Subscribe</span><span class="lang-kh">ភ្ជាប់ទំនាក់ទំនង</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 2. ABOUT PAGE -->
+        <!-- ============================================ -->
+        <section id="page-about" class="page-section page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+                
+                <!-- Page Title -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Get to Know Us</span>
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ស្គាល់យើងឱ្យកាន់តែច្បាស់</span>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-en">About NutriCafé</h2>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-kh">អំពី NutriCafé</h2>
+                    <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm lang-en">Our journey of delivering optimal wellness into your daily coffee cup.</p>
+                    <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm lang-kh">ការធ្វើដំណើរនៃការនាំយកសុខភាពល្អចូលទៅក្នុងពែងកាហ្វេរបស់អ្នកជារៀងរាល់ថ្ងៃ។</p>
+                </div>
+
+                <!-- Main Brand Story Frame -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-white dark:bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-stone-100 dark:border-zinc-800 shadow-xl">
+                    <div class="lg:col-span-5">
+                        <div class="relative">
+                            <div class="absolute -inset-2 bg-gradient-to-r from-emerald-500 to-brand-500 rounded-2xl blur opacity-25"></div>
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=600" alt="NutriCafé Story" class="relative w-full h-[320px] sm:h-[400px] object-cover rounded-2xl shadow-md">
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="bg-brand-100 dark:bg-brand-950/40 text-brand-700 dark:text-brand-400 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider inline-block">
+                            <span class="lang-en">Our Story</span><span class="lang-kh">រឿងរ៉ាវរបស់ពួកយើង</span>
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white font-heading lang-en">Stop Sacrificing Health for Daily Energy</h3>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white font-heading lang-kh">បញ្ចប់ការលះបង់សុខភាពដើម្បីថាមពល</h3>
+                        
+                        <p class="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed font-medium lang-en">
+                            Modern individuals often compromise their long-term health just to purchase quick alertness from daily coffee cups loaded with chemical additives, processed dairy, and refined sugars. NutriCafé was founded to put an end to this compromise. We selectively blend clean, single-origin organic coffee beans with life-enhancing vitamins, adaptogens, and nutrients. With NutriCafé, every single sip is a deliberate act of self-care and love for your body.
+                        </p>
+                        <p class="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed font-medium lang-kh">
+                            «មនុស្សសម័យថ្មីតែងតែដោះដូរសុខភាព ដើម្បីទិញយកភាពស្វាហាប់ពីកាហ្វេមួយពែងដែលពោរពេញដោយជាតិស្ករ និងគីមី។ NutriCafé បង្កើតឡើងដើម្បីបញ្ចប់ការលះបង់នេះ។ យើងសម្រិតសម្រាំងកាហ្វេគុណភាពខ្ពស់ ផ្សំផ្គុំជាមួយវីតាមីន និងសារធាតុចិញ្ចឹម ដើម្បីឱ្យរាល់ការក្រេបកាហ្វេរបស់អ្នក គឺជាការផ្តល់ក្តីស្រឡាញ់ដល់រាងកាយ។»
+                        </p>
+                        
+                        <div class="flex items-center gap-4 pt-2 border-t border-stone-100 dark:border-zinc-800">
+                            <div class="w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-mug-saucer animate-pulse"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-en">Quality Guarantee</p>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 font-bold uppercase tracking-wider lang-kh">ការធានាគុណភាព</p>
+                                <p class="text-sm font-extrabold text-stone-900 dark:text-white lang-en">Strictly analyzed, laboratory tested, and certified organic.</p>
+                                <p class="text-sm font-extrabold text-stone-900 dark:text-white lang-kh">ឆ្លងកាត់ការត្រួតពិនិត្យ និងធានាគុណភាពកម្រិតខ្ពស់សរីរាង្គ។</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission & Vision Cards Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Mission Container -->
+                    <div class="bg-gradient-to-br from-brand-500 to-emerald-600 text-white p-8 sm:p-10 rounded-3xl shadow-lg relative overflow-hidden group">
+                        <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold font-heading mb-4 lang-en">Our Mission</h3>
+                        <h3 class="text-2xl font-bold font-heading mb-4 lang-kh">បេសកកម្មរបស់យើង</h3>
+                        
+                        <div class="space-y-4">
+                            <p class="text-brand-50 text-sm sm:text-base leading-relaxed font-semibold lang-en">
+                                "Our mission is to transform your daily coffee ritual into an active source of wellness, vitality, and health. We aim to deliver incredibly delicious barista beverages organically fortified with pure nature-sourced micro-nutrients."
+                            </p>
+                            <p class="text-brand-50 text-sm sm:text-base leading-relaxed font-semibold lang-kh">
+                                «បេសកកម្មរបស់យើងគឺ បំប្លែងទម្លាប់ពិសារកាហ្វេប្រចាំថ្ងៃរបស់អ្នក ឱ្យទៅជាប្រភពនៃសុខភាពល្អ និងថាមពលរស់រវើក តាមរយៈការផ្តល់ជូននូវកាហ្វេដែលមានរសជាតិឆ្ងាញ់ពិសារ និងសម្បូរដោយសារធាតុចិញ្ចឹមពិតៗពីធម្មជាតិ។»
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Vision Container -->
+                    <div class="bg-white dark:bg-zinc-950 p-8 sm:p-10 rounded-3xl shadow-md border border-stone-100 dark:border-zinc-800 relative overflow-hidden group">
+                        <div class="absolute -right-10 -bottom-10 opacity-5 text-9xl text-stone-900 dark:text-white group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-stone-900 dark:text-white font-heading mb-6 lang-en">Our Vision</h3>
+                        <h3 class="text-2xl font-bold text-stone-900 dark:text-white font-heading mb-6 lang-kh">ចក្ខុវិស័យរបស់យើង</h3>
+                        
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-stone-950 dark:text-white text-sm lang-en">Lead the Healthy Coffee Market</h4>
+                                    <h4 class="font-bold text-stone-950 dark:text-white text-sm lang-kh">ក្លាយជាម៉ាកកាហ្វេសុខភាពឈានមុខគេ</h4>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 lang-en">Delivering certified clean, organic, and functionally enhanced formulations globally.</p>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 lang-kh">នាំយកកាហ្វេដែលមានរូបមន្តបំប៉នធម្មជាតិល្អៗជូនដល់មនុស្សគ្រប់គ្នា។</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-stone-950 dark:text-white text-sm lang-en">Promote Wellness & Longevity</h4>
+                                    <h4 class="font-bold text-stone-950 dark:text-white text-sm lang-kh">លើកកម្ពស់របៀបរស់នៅបែបសុខភាពល្អ</h4>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 lang-en">Empowering consumers to substitute processed sugars with adaptogenic clean energy.</p>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 lang-kh">ជំរុញឱ្យមានការកាត់បន្ថយស្ករ និងសារធាតុគីមីដែលមានគ្រោះថ្នាក់។</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-stone-950 dark:text-white text-sm lang-en">Global Expansion</h4>
+                                    <h4 class="font-bold text-stone-950 dark:text-white text-sm lang-kh">ពង្រីកការលក់ទៅកាន់ឆាកអន្តរជាតិ</h4>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 lang-en">Exporting Cambodian wellness cafe standards to healthy communities worldwide.</p>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5 lang-kh">នាំចេញម៉ាកកាហ្វេដែលមានសុខភាពល្អរបស់យើងទូទាំងពិភពលោក។</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 3. PRODUCTS PAGE -->
+        <!-- ============================================ -->
+        <section id="page-products" class="page-section page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                
+                <!-- Headline of products -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Our Extensive Menu</span>
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ម៉ឺនុយសុខភាពដ៏សម្បូរបែប</span>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-en">Healthy Beverage Options</h2>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-kh">NutriCafé Menu</h2>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mt-2 lang-en">Every option is organically prepared with zero processed sugar or chemical toxins.</p>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mt-2 lang-kh">រាល់ភេសជ្ជៈនីមួយៗគឺផ្សំពីគ្រឿងផ្សំសរីរាង្គ វីតាមីន និងគ្មានជាតិស្ករគីមី។</p>
+                </div>
+
+                <!-- Search & Filters Container Bar -->
+                <div class="bg-white dark:bg-zinc-950 p-4 rounded-2xl border border-stone-100 dark:border-zinc-800 shadow-sm space-y-4 md:space-y-0 md:flex items-center justify-between gap-4">
+                    <!-- Dynamic Search Bar Input -->
+                    <div class="relative flex-grow max-w-md">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="product-search" oninput="filterProducts()" placeholder="Search healthy coffee, matcha, smoothies..." class="w-full pl-10 pr-4 py-3 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm">
+                    </div>
+
+                    <!-- Category Scroll Bar buttons -->
+                    <div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none max-w-full">
+                        <button onclick="filterCategory('All')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all active-cat bg-brand-600 text-white shadow-sm" id="cat-All">
+                            <span class="lang-en">All Drinks</span><span class="lang-kh">ទាំងអស់ (All)</span>
+                        </button>
+                        <button onclick="filterCategory('Healthy Coffee')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300" id="cat-Healthy Coffee">
+                            <span class="lang-en">Coffee</span><span class="lang-kh">កាហ្វេសុខភាព</span>
+                        </button>
+                        <button onclick="filterCategory('Matcha Drinks')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300" id="cat-Matcha Drinks">
+                            <span class="lang-en">Matcha</span><span class="lang-kh">ម៉ាត់ឆា</span>
+                        </button>
+                        <button onclick="filterCategory('Protein Coffee')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300" id="cat-Protein Coffee">
+                            <span class="lang-en">Protein Coffee</span><span class="lang-kh">ប្រូតេអ៊ីនកាហ្វេ</span>
+                        </button>
+                        <button onclick="filterCategory('Organic Tea')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300" id="cat-Organic Tea">
+                            <span class="lang-en">Organic Tea</span><span class="lang-kh">តែសរីរាង្គ</span>
+                        </button>
+                        <button onclick="filterCategory('Smoothies')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300" id="cat-Smoothies">
+                            <span class="lang-en">Smoothies</span><span class="lang-kh">ស្មូស៊ី</span>
+                        </button>
+                        <button onclick="filterCategory('Low Sugar')" class="category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300" id="cat-Low Sugar">
+                            <span class="lang-en">Low Sugar</span><span class="lang-kh">ស្ករទាប</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Display Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="products-grid">
+                    <!-- Dynamic products will be filled by JavaScript -->
+                </div>
+
+                <!-- Product empty state handler -->
+                <div id="no-products-msg" class="hidden text-center py-20 bg-white dark:bg-zinc-950 rounded-3xl border border-stone-100 dark:border-zinc-800">
+                    <div class="w-16 h-16 bg-stone-100 dark:bg-zinc-900 text-stone-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-stone-900 dark:text-white lang-en">No Products Found</h3>
+                    <h3 class="text-xl font-bold text-stone-900 dark:text-white lang-kh">រកមិនឃើញផលិតផលទេ</h3>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mt-1 lang-en">Please try modifying your search keywords.</p>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mt-1 lang-kh">សូមសាកល្បងស្វែងរកពាក្យគន្លឹះផ្សេងទៀត។</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- ✨ AI ADVISOR PAGE -->
+        <!-- ============================================ -->
+        <section id="page-ai-advisor" class="page-section page-transition hidden py-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Intelligent ✨ Gemini AI</span>
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">បច្ចេកវិទ្យាឆ្លាតវៃ ✨ Gemini AI</span>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-en">AI Wellness Consultant</h2>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-kh">✨ AI ជំនួយការសុខភាព</h2>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mt-2 lang-en">
+                        Describe your health goals, fitness targets, or mood today, and our AI will recommend the absolute perfect NutriCafé beverage for you!
+                    </p>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mt-2 lang-kh">
+                        សូមរៀបរាប់ពីគោលដៅសុខភាព អារម្មណ៍ ឬអាការៈរបស់អ្នកនៅថ្ងៃនេះ ដើម្បីឱ្យ AI របស់យើងណែនាំភេសជ្ជៈដែលល្អបំផុតសម្រាប់អ្នក!
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-stone-100 dark:border-zinc-800 shadow-xl space-y-8">
+                    <!-- Preset Goal Options -->
+                    <div>
+                        <h4 class="text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-3 lang-en">Quick Wellness Presets:</h4>
+                        <h4 class="text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-3 lang-kh">គោលដៅសុខភាពរហ័ស៖</h4>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="fillAiGoal('glow')" class="px-4 py-2.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-brand-400 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                <span class="lang-en">✨ Skin Glow</span><span class="lang-kh">✨ ស្បែកភ្លឺថ្លា</span>
+                            </button>
+                            <button onclick="fillAiGoal('brain')" class="px-4 py-2.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-brand-400 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                <span class="lang-en">🧠 Brain Focus</span><span class="lang-kh">🧠 ថាមពលខួរក្បាល</span>
+                            </button>
+                            <button onclick="fillAiGoal('stress')" class="px-4 py-2.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-brand-400 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                <span class="lang-en">🍃 Stress Relief</span><span class="lang-kh">🍃 កាត់បន្ថយស្រ្តេស</span>
+                            </button>
+                            <button onclick="fillAiGoal('keto')" class="px-4 py-2.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-brand-400 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                <span class="lang-en">🥑 Keto / Weight Loss</span><span class="lang-kh">🥑 របបអាហារ Keto</span>
+                            </button>
+                            <button onclick="fillAiGoal('protein')" class="px-4 py-2.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-brand-400 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                <span class="lang-en">💪 Protein & Muscle</span><span class="lang-kh">💪 បង្កើនសាច់ដុំ</span>
+                            </button>
+                            <button onclick="fillAiGoal('diabetic')" class="px-4 py-2.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-brand-400 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+                                <span class="lang-en">📉 Diabetic Friendly</span><span class="lang-kh">📉 ស្ករទាប</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Text Area input -->
+                    <div class="space-y-3">
+                        <label for="ai-user-prompt" class="block text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider">
+                            <span class="lang-en">Describe your personal wellness goal or mood:</span>
+                            <span class="lang-kh">រៀបរាប់ពីអ្វីដែលអ្នកត្រូវការ ឬមានអារម្មណ៍៖</span>
+                        </label>
+                        <textarea id="ai-user-prompt" rows="3" class="w-full px-4 py-3.5 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm sm:text-base"></textarea>
+                    </div>
+
+                    <!-- Generate Button with Sparkles -->
+                    <div class="flex justify-end">
+                        <button onclick="askAiAdvisor()" id="ai-submit-btn" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-full shadow-lg shadow-brand-500/20 hover:shadow-brand-500/40 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span class="lang-en">✨ Analyze & Recommend (Get AI Match)</span>
+                            <span class="lang-kh">✨ វិភាគ និងណែនាំភេសជ្ជៈ (Get AI Match)</span>
+                        </button>
+                    </div>
+
+                    <!-- Loading Indicator State -->
+                    <div id="ai-loading-state" class="hidden py-12 flex-col items-center justify-center space-y-4 text-center">
+                        <div class="relative w-16 h-16">
+                            <div class="absolute inset-0 rounded-full border-4 border-brand-100 dark:border-zinc-800"></div>
+                            <div class="absolute inset-0 rounded-full border-4 border-brand-500 border-t-transparent animate-spin"></div>
+                            <i class="fa-solid fa-leaf text-brand-500 text-xl absolute inset-0 flex items-center justify-center animate-pulse"></i>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-stone-900 dark:text-white text-sm lang-en">✨ Consulting Gemini AI Wellness Agent...</p>
+                            <p class="font-extrabold text-stone-900 dark:text-white text-sm lang-kh">✨ កំពុងគណនា និងវិភាគជាមួយ Gemini AI...</p>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 lang-en">Please wait a moment. We are matching your body and mind with our precise natural formulas.</p>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 lang-kh">សូមរង់ចាំមួយភ្លែត ជំនួយការឆ្លាតវៃកំពុងជ្រើសរើសរូបមន្តដែលល្អបំផុតសម្រាប់អ្នក</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Output Result Section Grid -->
+                    <div id="ai-result-section" class="hidden border-t border-stone-100 dark:border-zinc-800 pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        
+                        <!-- Recommendation text block -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 bg-brand-100 dark:bg-brand-900/45 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-comment-medical"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-stone-950 dark:text-white lang-en">AI Consultation Report</h3>
+                                <h3 class="text-lg font-bold text-stone-950 dark:text-white lang-kh">លទ្ធផលនៃការវិភាគសុខភាព</h3>
+                            </div>
+                            <!-- Rendered HTML Response from Gemini -->
+                            <div id="ai-response-html" class="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed space-y-3 bg-brand-50/40 dark:bg-zinc-900/40 p-5 rounded-2xl border border-brand-100/50 dark:border-zinc-800">
+                                <!-- Response text injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Highlighted Product Card Block matcher -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 bg-amber-100 dark:bg-amber-900/35 text-amber-600 dark:text-amber-400 rounded-full flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-mug-hot"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-stone-950 dark:text-white lang-en">Your Wellness Match</h3>
+                                <h3 class="text-lg font-bold text-stone-950 dark:text-white lang-kh">ភេសជ្ជៈដែលត្រូវគ្នាបំផុត</h3>
+                            </div>
+                            
+                            <!-- Dynamic product card matched by JS -->
+                            <div id="ai-matched-product-card" class="bg-stone-50 dark:bg-zinc-900 p-5 rounded-3xl border border-stone-100 dark:border-zinc-800 shadow-md space-y-4">
+                                <!-- Matched Product injected here -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 4. PROMO PAGE -->
+        <!-- ============================================ -->
+        <section id="page-promo" class="page-section page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                
+                <!-- Headline of Promos -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Offers & Rewards</span>
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ការផ្តល់ជូន និងប្រូម៉ូសិនដ៏អស្ចារ្យ</span>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-en">Green Savings Coupons</h2>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-kh">កាតបញ្ចុះតម្លៃ និងរង្វាន់ពិសេស</h2>
+                    <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm lang-en">Enjoy premium adaptogenic coffee with these exclusive eco-friendly discount cards.</p>
+                    <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm lang-kh">រីករាយជាមួយកកាហ្វេសុខភាពល្អដ៏ពេញនិយម ក្នុងតម្លៃពិសេសដែលមិនធ្លាប់មាន។</p>
+                </div>
+
+                <!-- Active Special Coupon Green Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Coupon Card 1 -->
+                    <div class="bg-gradient-to-br from-brand-600 to-emerald-700 text-white rounded-3xl p-6 relative overflow-hidden shadow-xl shadow-brand-500/10 flex flex-col justify-between group">
+                        <div class="absolute right-4 top-4 text-7xl opacity-10 group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="bg-white/20 text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest lang-en">Buy 1 Get 1 Free</span>
+                            <span class="bg-white/20 text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest lang-kh">ប្រូម៉ូសិនទិញ ១ ថែម ១</span>
+                            <h3 class="text-2xl font-extrabold font-heading lang-en">Mindful Monday</h3>
+                            <h3 class="text-2xl font-extrabold font-heading lang-kh">ទិញ ១ ថែម ១ ឥតគិតថ្លៃ</h3>
+                            <p class="text-brand-100 text-xs lang-en">Buy any organic adaptogenic coffee or ceremonial matcha drink, and get an extra health booster drink entirely free. Valid every Monday.</p>
+                            <p class="text-brand-100 text-xs lang-kh">ទិញរាល់កាហ្វេសុខភាព ឬម៉ាត់ឆាគ្រប់ប្រភេទ នឹងទទួលបានការបន្ថែមភេសជ្ជៈមួយដោយឥតគិតថ្លៃ រៀងរាល់ថ្ងៃចន្ទ។</p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-white/20 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-brand-200 uppercase tracking-widest">PROMO CODE</p>
+                                <p class="text-lg font-mono font-black text-amber-300">BOGOHEALTHY</p>
+                            </div>
+                            <button onclick="copyPromoCode('BOGOHEALTHY')" class="px-4 py-2 bg-white text-brand-800 text-xs font-black rounded-lg hover:bg-amber-400 hover:text-stone-950 transition-colors">
+                                <span class="lang-en">Copy Code</span><span class="lang-kh">ចម្លងកូដ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Card 2 -->
+                    <div class="bg-gradient-to-br from-amber-500 to-amber-600 text-stone-950 rounded-3xl p-6 relative overflow-hidden shadow-xl shadow-amber-500/10 flex flex-col justify-between group">
+                        <div class="absolute right-4 top-4 text-7xl opacity-10 group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="bg-black/10 text-stone-950 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest lang-en">Student Discount</span>
+                            <span class="bg-black/10 text-stone-950 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest lang-kh">ការបញ្ចុះតម្លៃសម្រាប់សិស្ស</span>
+                            <h3 class="text-2xl font-extrabold font-heading lang-en">Save 20% on Study Fuel</h3>
+                            <h3 class="text-2xl font-extrabold font-heading lang-kh">និស្សិតបញ្ចុះតម្លៃ ២០%</h3>
+                            <p class="text-stone-900/80 text-xs lang-en">Verify your student card status at our counter to receive a direct 20% off all superfood smoothies and cognitive green teas.</p>
+                            <p class="text-stone-900/80 text-xs lang-kh">គ្រាន់តែបង្ហាញកាតសិស្ស ឬកាតនិស្សិតរបស់អ្នក ដើម្បីទទួលបានការបញ្ចុះតម្លៃ ២០% លើគ្រប់ភេសជ្ជៈទាំងអស់។</p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-black/10 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-stone-800 uppercase tracking-widest">PROMO CODE</p>
+                                <p class="text-lg font-mono font-black">NUTRISTUDENT</p>
+                            </div>
+                            <button onclick="copyPromoCode('NUTRISTUDENT')" class="px-4 py-2 bg-stone-950 text-white text-xs font-black rounded-lg hover:bg-white hover:text-stone-950 transition-colors">
+                                <span class="lang-en">Copy Code</span><span class="lang-kh">ចម្លងកូដ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Card 3 -->
+                    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-3xl p-6 relative overflow-hidden shadow-xl shadow-emerald-500/10 flex flex-col justify-between group">
+                        <div class="absolute right-4 top-4 text-7xl opacity-10 group-hover:scale-125 transition-transform">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="space-y-4">
+                            <span class="bg-white/20 text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest lang-en">Member Exclusive</span>
+                            <span class="bg-white/20 text-white px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest lang-kh">សមាជិកភាពពិសេស</span>
+                            <h3 class="text-2xl font-extrabold font-heading lang-en">Exclusive Benefits</h3>
+                            <h3 class="text-2xl font-extrabold font-heading lang-kh">សមាជិក NutriCafé</h3>
+                            <p class="text-brand-100 text-xs lang-en">Accumulate wellness green stamps with each transaction to redeem free cups of adaptogenic drinks.</p>
+                            <p class="text-brand-100 text-xs lang-kh">ប្រមូលពិន្ទុរៀងរាល់ការទិញដើម្បីប្តូរយកកាហ្វេឥតគិតថ្លៃ និងទទួលបានការផ្តល់ជូនផ្ដាច់មុខមុនគេបង្អស់។</p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-white/20 flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-brand-200 uppercase tracking-widest">Join Loyalty</p>
+                                <p class="text-lg font-mono font-black text-amber-300">FREE JOIN</p>
+                            </div>
+                            <button onclick="navigateTo('contact')" class="px-4 py-2 bg-white text-emerald-800 text-xs font-black rounded-lg hover:bg-amber-400 hover:text-stone-950 transition-colors">
+                                <span class="lang-en">Contact Us</span><span class="lang-kh">ទាក់ទងមកយើង</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- 5. CONTACT PAGE -->
+        <!-- ============================================ -->
+        <section id="page-contact" class="page-section page-transition hidden py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                
+                <!-- Headline of contacts -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-en">Contact Us</span>
+                    <span class="text-brand-600 dark:text-brand-400 font-extrabold text-sm uppercase tracking-widest lang-kh">ទំនាក់ទំនងមកយើង</span>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-en">Get In Touch</h2>
+                    <h2 class="text-4xl font-extrabold font-heading text-stone-900 dark:text-white mt-1 lang-kh">មកសួរសុខទុក្ខពួកយើង</h2>
+                    <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm lang-en">We are delighted to welcome you to the NutriCafé family anytime.</p>
+                    <p class="text-stone-500 dark:text-stone-400 mt-2 text-sm lang-kh">យើងរីករាយក្នុងការស្វាគមន៍អ្នកមកកាន់ NutriCafé គ្រប់ពេលវេលា។</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+                    <!-- Contact Information Column -->
+                    <div class="lg:col-span-5 space-y-8 flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-bold font-heading text-stone-950 dark:text-white lang-en">Contact Details</h3>
+                            <h3 class="text-2xl font-bold font-heading text-stone-950 dark:text-white lang-kh">ព័ត៌មានទំនាក់ទំនង</h3>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm lang-en">Get in touch with our team for online catering orders, brand collaborations, or event bookings.</p>
+                            <p class="text-stone-600 dark:text-stone-400 text-sm lang-kh">សូមទាក់ទងមកយើងសម្រាប់សេវាកម្ម រៀបចំពិធីជប់លៀង ឬសួរព័ត៌មានបន្ថែមផ្សេងៗ។</p>
+                            
+                            <!-- Address Info Cards -->
+                            <div class="space-y-4">
+                                <div class="flex gap-4 items-center p-4 bg-white dark:bg-zinc-950 rounded-2xl border border-stone-100 dark:border-zinc-800">
+                                    <div class="w-11 h-11 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-stone-950 dark:text-white text-xs sm:text-sm lang-en">Location</h4>
+                                        <h4 class="font-bold text-stone-950 dark:text-white text-xs sm:text-sm lang-kh">អាសយដ្ឋាន</h4>
+                                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Preah Norodom Boulevard, Phnom Penh, Cambodia</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4 items-center p-4 bg-white dark:bg-zinc-950 rounded-2xl border border-stone-100 dark:border-zinc-800">
+                                    <div class="w-11 h-11 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-stone-950 dark:text-white text-xs sm:text-sm lang-en">Phone Support</h4>
+                                        <h4 class="font-bold text-stone-950 dark:text-white text-xs sm:text-sm lang-kh">លេខទូរស័ព្ទ</h4>
+                                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">+855 12 345 678 / +855 98 765 432</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-4 items-center p-4 bg-white dark:bg-zinc-950 rounded-2xl border border-stone-100 dark:border-zinc-800">
+                                    <div class="w-11 h-11 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-stone-950 dark:text-white text-xs sm:text-sm lang-en">Email</h4>
+                                        <h4 class="font-bold text-stone-950 dark:text-white text-xs sm:text-sm lang-kh">អ៊ីមែល</h4>
+                                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">info@nutricafe.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="lg:col-span-7 bg-white dark:bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-stone-100 dark:border-zinc-800 shadow-lg space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-bold font-heading text-stone-950 dark:text-white lang-en">Drop Us a Message</h3>
+                            <h3 class="text-2xl font-bold font-heading text-stone-950 dark:text-white lang-kh">ផ្ញើសារមកកាន់យើង</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 lang-en">Fill out the fields below, and our healthy team will reply shortly.</p>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1 lang-kh">បំពេញទម្រង់បែបបទខាងក្រោម ហើយក្រុមការងាររបស់យើងនឹងឆ្លើយតបទៅវិញយ៉ាងឆាប់រហ័ស។</p>
+                        </div>
+
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-en">Your Name</label>
+                                    <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-kh">ឈ្មោះរបស់អ្នក</label>
+                                    <input type="text" required class="w-full px-4 py-3 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-en">Phone Number</label>
+                                    <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-kh">លេខទូរស័ព្ទ</label>
+                                    <input type="tel" class="w-full px-4 py-3 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-en">Email Address</label>
+                                <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-kh">អ៊ីមែល</label>
+                                <input type="email" required class="w-full px-4 py-3 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-en">Your Message</label>
+                                <label class="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider lang-kh">សាររបស់អ្នក</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-stone-100 text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/20 transition-all hover:scale-[1.01] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span class="lang-en">Send Message</span><span class="lang-kh">ផ្ញើសារឥឡូវនេះ (Send Message)</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-stone-900 text-stone-300 dark:bg-zinc-950 dark:text-stone-400 border-t border-stone-800/50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12">
+            <!-- Brand Column -->
+            <div class="md:col-span-5 space-y-6">
+                <a href="#" onclick="navigateTo('home')" class="flex items-center gap-3">
+                    <div class="w-11 h-11 bg-brand-900/40 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 8h1a4 4 0 1 1 0 8h-1" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 2v2M10 2v2M14 2v2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 12c0-3 2-4 4-4s1 3-2 4-2 0-2 0z" fill="currentColor" stroke="none" class="text-brand-500"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold font-heading text-white tracking-wide">Nutri<span class="text-brand-400">Café</span></span>
+                </a>
+                <p class="text-xs sm:text-sm leading-relaxed text-stone-400 max-w-sm lang-en">
+                    Our mission is to transform your daily coffee ritual into an active source of wellness, health, and vitality. Healthy Sip, Happy Life.
+                </p>
+                <p class="text-xs sm:text-sm leading-relaxed text-stone-400 max-w-sm lang-kh">
+                    បេសកកម្មរបស់យើងគឺ បំប្លែងទម្លាប់ពិសារកាហ្វេប្រចាំថ្ងៃរបស់អ្នក ឱ្យទៅជាប្រភពនៃសុខភាពល្អ និងថាមពលរស់រវើក។ ក្រេបកាហ្វេសុខភាព ជីវិតរីករាយ។
+                </p>
+                <p class="text-xs text-brand-400 font-bold tracking-widest uppercase lang-en">Healthy Sip, Happy Life.</p>
+                <p class="text-xs text-brand-400 font-bold tracking-widest uppercase lang-kh">ក្រេបកាហ្វេសុខភាព ជីវិតរីករាយ។</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider lang-en">Quick Navigation</h4>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider lang-kh">តំណភ្ជាប់រហ័ស</h4>
+                <ul class="space-y-2 text-xs sm:text-sm">
+                    <li><a href="#" onclick="navigateTo('home')" class="hover:text-brand-400 transition-colors"><span class="lang-en">Home</span><span class="lang-kh">ទំព័រដើម</span></a></li>
+                    <li><a href="#" onclick="navigateTo('about')" class="hover:text-brand-400 transition-colors"><span class="lang-en">About Us</span><span class="lang-kh">អំពីយើង</span></a></li>
+                    <li><a href="#" onclick="navigateTo('products')" class="hover:text-brand-400 transition-colors"><span class="lang-en">Healthy Menu</span><span class="lang-kh">ម៉ឺនុយសុខភាព</span></a></li>
+                    <li><a href="#" onclick="navigateTo('promo')" class="hover:text-brand-400 transition-colors"><span class="lang-en">Offers</span><span class="lang-kh">ការបញ្ចុះតម្លៃ</span></a></li>
+                    <li><a href="#" onclick="navigateTo('contact')" class="hover:text-brand-400 transition-colors"><span class="lang-en">Contact</span><span class="lang-kh">ទំនាក់ទំនង</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Contact/Address footer -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider lang-en">Get in Touch</h4>
+                <h4 class="text-white font-bold text-sm uppercase tracking-wider lang-kh">ទំនាក់ទំនង</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-stone-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-brand-500 mt-1"></i>
+                        <span class="lang-en">Preah Norodom Boulevard, Phnom Penh, Cambodia</span>
+                        <span class="lang-kh">មហាវិថីព្រះនរោត្តម, ភ្នំពេញ, ប្រទេសកម្ពុជា</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-brand-500"></i>
+                        <span>+855 12 345 678</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-brand-500"></i>
+                        <span>info@nutricafe.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-stone-800 text-center text-xs text-stone-500">
+            <p class="lang-en">&copy; 2026 NutriCafé Co., Ltd. All Rights Reserved. Crafted with love for wellness and health.</p>
+            <p class="lang-kh">&copy; 2026 NutriCafé Co., Ltd. រក្សាសិទ្ធិគ្រប់យ៉ាង។ រចនាឡើងដោយក្តីស្រឡាញ់ចំពោះសុខភាពល្អ។</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SHOPPING CART MODAL DRAW -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end hidden transition-opacity duration-300">
+        <div class="w-full max-w-md bg-white dark:bg-zinc-950 h-full p-6 shadow-2xl flex flex-col justify-between animate-fade-in-left">
+            <div class="space-y-6 flex-grow overflow-y-auto">
+                <div class="flex justify-between items-center border-b border-stone-100 dark:border-zinc-800 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-bag-shopping text-brand-600 dark:text-brand-400 text-xl"></i>
+                        <h3 class="text-xl font-bold text-stone-900 dark:text-white lang-en">Your Shopping Cart</h3>
+                        <h3 class="text-xl font-bold text-stone-900 dark:text-white lang-kh">កន្ត្រកកុម្ម៉ង់របស់អ្នក</h3>
+                    </div>
+                    <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-600 dark:text-stone-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Empty Cart State -->
+                <div id="cart-empty-state" class="text-center py-16 space-y-3">
+                    <div class="w-16 h-16 bg-stone-50 dark:bg-zinc-900 text-stone-300 dark:text-stone-700 rounded-full flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h4 class="font-bold text-stone-900 dark:text-white lang-en">Your cart is empty</h4>
+                    <h4 class="font-bold text-stone-900 dark:text-white lang-kh">កន្ត្រកទទេស្អាត</h4>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 lang-en">You haven't added any delicious wellness drinks yet.</p>
+                    <p class="text-xs text-stone-500 dark:text-stone-400 lang-kh">អ្នកមិនទាន់បានបន្ថែមភេសជ្ជៈណាមួយទៅកន្ត្រកនៅឡើយទេ។</p>
+                </div>
+
+                <!-- Dynamic Cart Items Container -->
+                <div id="cart-items-container" class="space-y-4">
+                    <!-- Added cart items populated here -->
+                </div>
+            </div>
+
+            <!-- Footer summary checkout -->
+            <div id="cart-footer" class="border-t border-stone-100 dark:border-zinc-800 pt-4 space-y-4 hidden">
+                <div class="flex justify-between text-sm">
+                    <span class="text-stone-500 dark:text-stone-400 lang-en">Subtotal:</span>
+                    <span class="text-stone-500 dark:text-stone-400 lang-kh">តម្លៃសរុប (Subtotal):</span>
+                    <span id="cart-subtotal" class="font-black text-stone-950 dark:text-white">$0.00</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-stone-500 dark:text-stone-400 lang-en">VAT Tax (10%):</span>
+                    <span class="text-stone-500 dark:text-stone-400 lang-kh">អាករលើតម្លៃបន្ថែម (10%):</span>
+                    <span id="cart-tax" class="font-black text-stone-950 dark:text-white">$0.00</span>
+                </div>
+                <div class="flex justify-between text-base border-t border-dashed border-stone-200 dark:border-zinc-800 pt-3">
+                    <span class="font-bold text-stone-950 dark:text-white lang-en">Grand Total:</span>
+                    <span class="font-bold text-stone-950 dark:text-white lang-kh">តម្លៃសរុបរួម៖</span>
+                    <span id="cart-total" class="font-black text-brand-600 dark:text-brand-400 text-lg">$0.00</span>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="handleCheckout()" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span class="lang-en">Checkout Now</span><span class="lang-kh">បន្តទៅកាន់ការទូទាត់ប្រាក់</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SNACKBAR TOASTER -->
+    <div id="toaster" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-6 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold opacity-0 pointer-events-none transform translate-y-4 transition-all duration-300">
+        <i id="toaster-icon" class="fa-solid fa-circle-check text-brand-500 text-base"></i>
+        <span id="toaster-text">Added to cart successfully!</span>
+    </div>
+
+    <!-- APP BUSINESS LOGIC JAVASCRIPT -->
+    <script>
+        // BRAND MENUS PRODUCTS DB DATASOURCE
+        const productsDB = [
+            {
+                id: 1,
+                name_en: "NutriMCT Keto Latte",
+                name_kh: "ណូទ្រីភីអឹមស៊ីធី គីតូ ឡាតេ",
+                category_en: "Healthy Coffee",
+                category_kh: "កាហ្វេសុខភាព",
+                price: 3.50,
+                tag_en: "Keto Friendly",
+                tag_kh: "របបអាហារគីតូ",
+                image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Premium Espresso", "Organic MCT Oil", "Grass-fed Butter", "Stevia"],
+                ingredients_kh: ["អេសប្រេសសូ", "ប្រេងដូង MCT", "ប៊ឺសរីរាង្គ", "ស្ករស្មៅផ្អែម Stevia"]
+            },
+            {
+                id: 2,
+                name_en: "Collagen Rose Latte",
+                name_kh: "ខូឡាជែន រ៉ូស ឡាតេ",
+                category_en: "Healthy Coffee",
+                category_kh: "កាហ្វេសុខភាព",
+                price: 3.80,
+                tag_en: "Skin Glow",
+                tag_kh: "ជំនួយស្បែកភ្លឺថ្លា",
+                image: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Espresso", "Organic Rose Water", "Marine Collagen Peptides", "Oat Milk"],
+                ingredients_kh: ["អេសប្រេសសូ", "ទឹកកុលាបសរីរាង្គ", "ខូឡាជែនសមុទ្រ", "ទឹកដោះគោអូត"]
+            },
+            {
+                id: 3,
+                name_en: "Ceremonial Matcha Protein Boost",
+                name_kh: "ម៉ាត់ឆាប្រូតេអ៊ីន ជំនួយកម្លាំង",
+                category_en: "Matcha Drinks",
+                category_kh: "ម៉ាត់ឆា",
+                price: 3.90,
+                tag_en: "High Protein",
+                tag_kh: "ប្រូតេអ៊ីនខ្ពស់",
+                image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Uji Matcha", "Plant Protein Powder", "Almond Milk", "Monk fruit sweetener"],
+                ingredients_kh: ["ម្សៅម៉ាត់ឆា Uji", "ប្រូតេអ៊ីនរុក្ខជាតិ", "ទឹកដោះគោអាល់ម៉ុន", "ស្ករផ្លែឡហានហ្គូ"]
+            },
+            {
+                id: 4,
+                name_en: "Chaga Mushroom Mocha",
+                name_kh: "កាហ្វេម៉ូកាផ្សិត Chaga",
+                category_en: "Healthy Coffee",
+                category_kh: "កាហ្វេសុខភាព",
+                price: 3.99,
+                tag_en: "Brain Power",
+                tag_kh: "ជំនួយខួរក្បាល",
+                image: "https://images.unsplash.com/photo-1607681034540-2c46cc71896d?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Organic Espresso", "Chaga Mushroom Extract", "Dark Cacao", "Coconut Milk"],
+                ingredients_kh: ["អេសប្រេសសូ", "ផ្សិតឱសថ Chaga", "កាកាវខ្មៅ", "ទឹកដោះគោដូង"]
+            },
+            {
+                id: 5,
+                name_en: "L-Theanine Jasmine Green Tea",
+                name_kh: "តែបៃតងម្លិះ អិល-ធាណីន",
+                category_en: "Organic Tea",
+                category_kh: "តែសរីរាង្គ",
+                price: 2.99,
+                tag_en: "Stress Relief",
+                tag_kh: "បន្ធូរអារម្មណ៍ស្រ្តេស",
+                image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Jasmine Green Tea", "L-Theanine Extract", "Fresh Lemon", "Honey"],
+                ingredients_kh: ["តែបៃតងផ្កាម្លិះ", "សារធាតុ អិល-ធាណីន", "ក្រូចឆ្មារស្រស់", "ទឹកឃ្មុំធម្មជាតិ"]
+            },
+            {
+                id: 6,
+                name_en: "Superfood Avocado Green Smoothie",
+                name_kh: "ស្មូស៊ីបឺតបៃតង ស៊ុបភើហ្វូត",
+                category_en: "Smoothies",
+                category_kh: "ស្មូស៊ី",
+                price: 4.20,
+                tag_en: "Nutrient Rich",
+                tag_kh: "សារធាតុចិញ្ចឹមខ្ពស់",
+                image: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Avocado", "Organic Spinach", "Chia Seeds", "Banana", "Almond Milk"],
+                ingredients_kh: ["ផ្លែបឺរស្រស់", "ស្ពៃពុយឡេងសរីរាង្គ", "គ្រាប់ឆៀ", "ចេកអំបូង", "ទឹកដោះគោអាល់ម៉ុន"]
+            },
+            {
+                id: 7,
+                name_en: "Blueberry Antioxidant Blend",
+                name_kh: "ប្លូបឺរី ជួយប្រឆាំងអុកស៊ីតកម្ម",
+                category_en: "Smoothies",
+                category_kh: "ស្មូស៊ី",
+                price: 4.50,
+                tag_en: "Anti-Aging",
+                tag_kh: "ប្រឆាំងភាពចាស់",
+                image: "https://images.unsplash.com/photo-1600718374662-0483d2b9da44?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Wild Blueberries", "Flaxseed", "Greek Yogurt", "Coconut Water"],
+                ingredients_kh: ["ផ្លែប្លូបឺរីព្រៃ", "គ្រាប់ flaxseed", "យ៉ាអួរក្រិក", "ទឹកដូងធម្មជាតិ"]
+            },
+            {
+                id: 8,
+                name_en: "Pure Golden Turmeric Milk",
+                name_kh: "ទឹកដោះគោរមៀតមាស",
+                category_en: "Organic Tea",
+                category_kh: "តែសរីរាង្គ",
+                price: 3.40,
+                tag_en: "Anti-Inflammatory",
+                tag_kh: "កាត់បន្ថយការរលាក",
+                image: "https://images.unsplash.com/photo-1614961909013-1e2212a2ca87?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Organic Turmeric", "Ginger", "Black Pepper", "Oat Milk", "Maple syrup"],
+                ingredients_kh: ["ម្សៅរមៀតសរីរាង្គ", "ខ្ញីស្រស់", "ម្រេចខ្មៅ", "ទឹកដោះគោអូត", "ទឹកស៊ីរ៉ូ Maple"]
+            },
+            {
+                id: 9,
+                name_en: "Low Sugar Almond Cappuccino",
+                name_kh: "កាពូឈីណូអាល់ម៉ុន ស្ករទាប",
+                category_en: "Low Sugar",
+                category_kh: "ស្ករទាប",
+                price: 3.20,
+                tag_en: "Diabetic Friendly",
+                tag_kh: "ល្អសម្រាប់អ្នកទឹកនោមផ្អែម",
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=400",
+                ingredients_en: ["Premium Espresso", "Almond Milk", "Cinnamon", "Erythritol sweetener"],
+                ingredients_kh: ["អេសប្រេសសូ", "ទឹកដោះគោអាល់ម៉ុន", "ម្សៅឈើអែម", "ស្ករ Erythritol"]
+            }
+        ];
+
+        // GLOBAL APPLICATION STATE
+        let activePage = "home";
+        let activeCategory = "All";
+        let shoppingCart = [];
+        let isDarkMode = false;
+        let activeLanguage = "en"; // Default Language
+
+        // INIT BOOTSTRAP WINDOW ONLOAD
+        window.onload = function() {
+            initTheme();
+            applyLanguage();
+            renderProducts();
+            renderBestSellers();
+        }
+
+        // BILINGUAL LANGUAGE SWAPPER
+        function toggleLanguage() {
+            activeLanguage = (activeLanguage === "en") ? "kh" : "en";
+            applyLanguage();
+            renderProducts();
+            renderBestSellers();
+            updateCartUI();
+            
+            const msg = (activeLanguage === "en") ? "Language switched to English!" : "បានប្តូរភាសាទៅជាភាសាខ្មែរ!";
+            triggerToaster(msg, "success");
+        }
+
+        function applyLanguage() {
+            document.documentElement.setAttribute('lang', activeLanguage);
+            
+            // Toggle placeholder language texts
+            const searchInput = document.getElementById('product-search');
+            if (searchInput) {
+                searchInput.placeholder = (activeLanguage === "en") 
+                    ? "Search healthy coffee, matcha, smoothies..." 
+                    : "ស្វែងរកកាហ្វេសុខភាព ម៉ាត់ឆា ឬស្មូស៊ី...";
+            }
+
+            const newsletterInput = document.getElementById('newsletter-email');
+            if (newsletterInput) {
+                newsletterInput.placeholder = (activeLanguage === "en")
+                    ? "Enter your email address..."
+                    : "បញ្ចូលអ៊ីមែលរបស់អ្នក...";
+            }
+
+            const promptInput = document.getElementById('ai-user-prompt');
+            if (promptInput) {
+                promptInput.placeholder = (activeLanguage === "en")
+                    ? "Example: I am feeling extremely exhausted and stressed from work today. I need an adaptogenic drink that clears brain fog and restores calmness..."
+                    : "ឧទាហរណ៍៖ ខ្ញុំមានអារម្មណ៍ហត់នឿយខ្លាំង និងស្រ្តេសពីការងារនៅថ្ងៃនេះ ចង់បានភេសជ្ជៈដែលជួយឱ្យខួរក្បាលស្រឡះ និងស្រស់ស្រាយ...";
+            }
+        }
+
+        // NAVIGATION SWITCH LOGIC (Zero external routers)
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const targetSection = document.getElementById(`page-${pageId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                activePage = pageId;
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-brand-600', 'dark:text-brand-400', 'border-brand-500');
+                link.classList.add('text-stone-600', 'dark:text-stone-300', 'border-transparent');
+            });
+
+            const activeNavLink = document.getElementById(`nav-${pageId}`);
+            if (activeNavLink) {
+                activeNavLink.classList.remove('text-stone-600', 'dark:text-stone-300', 'border-transparent');
+                activeNavLink.classList.add('text-brand-600', 'dark:text-brand-400', 'border-brand-500');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // DARK LIGHT MODE TOGGLE CONTROLLER
+        function initTheme() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                isDarkMode = true;
+                updateThemeToggleIcon();
+            } else {
+                document.documentElement.classList.remove('dark');
+                isDarkMode = false;
+                updateThemeToggleIcon();
+            }
+        }
+
+        // FILL PRESET GOALS FOR GEMINI ADVISOR
+        function fillAiGoal(goalKey) {
+            const promptArea = document.getElementById('ai-user-prompt');
+            if (!promptArea) return;
+
+            const presets = {
+                glow: {
+                    en: "I want glowing, youthful skin and anti-aging benefits.",
+                    kh: "ខ្ញុំចង់បានស្បែកស្អាតភ្លឺថ្លា បំបាត់ស្នាមជ្រីវជ្រួញ និងប្រឆាំងភាពចាស់។"
+                },
+                brain: {
+                    en: "I need extreme focus, high cognitive function, and clean brain energy.",
+                    kh: "ខ្ញុំត្រូវការការផ្តោតអារម្មណ៍ខ្ពស់លើការងារ និងចង់ឱ្យខួរក្បាលស្វាហាប់។"
+                },
+                stress: {
+                    en: "I want to reduce stress, calm my nerves, and relax after a busy day.",
+                    kh: "ខ្ញុំចង់កាត់បន្ថយភាពតានតឹង ស្រ្តេសពីការងារ និងចង់សម្រាកខួរក្បាល។"
+                },
+                keto: {
+                    en: "I am actively losing weight, cutting carbs, or following a strict Keto diet.",
+                    kh: "ខ្ញុំកំពុងសម្រកទម្ងន់ កាត់បន្ថយជាតិកាបូអ៊ីដ្រាត ឬហាត់ប្រាណបែប Keto។"
+                },
+                protein: {
+                    en: "I need high plant protein and workout recovery fuel.",
+                    kh: "ខ្ញុំត្រូវការប្រូតេអ៊ីនខ្ពស់ និងថាមពលសម្រាប់សាច់ដុំក្រោយពេលហាត់ប្រាណ។"
+                },
+                diabetic: {
+                    en: "I have diabetes concerns or want a diabetic-safe low glycemic formula.",
+                    kh: "ខ្ញុំមានបញ្ហាកម្រិតជាតិស្ករក្នុងឈាមខ្ពស់ ចង់បានភេសជ្ជៈសុខភាពផ្អែមធម្មជាតិស្ករទាប។"
+                }
+            };
+
+            promptArea.value = presets[goalKey][activeLanguage];
+        }
+
+        // INTERACTION WITH GEMINI API LLM
+        async function askAiAdvisor() {
+            const promptArea = document.getElementById('ai-user-prompt');
+            if (!promptArea || !promptArea.value.trim()) {
+                const emptyMsg = (activeLanguage === "en") 
+                    ? "Please describe or select your wellness objective first!" 
+                    : "សូមបញ្ចូល ឬជ្រើសរើសគោលដៅសុខភាពរបស់អ្នកជាមុនសិន!";
+                triggerToaster(emptyMsg, "info");
+                return;
+            }
+
+            const userQuery = promptArea.value.trim();
+            const submitBtn = document.getElementById('ai-submit-btn');
+            const loadingState = document.getElementById('ai-loading-state');
+            const resultSection = document.getElementById('ai-result-section');
+
+            // Set UI Loading State
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+            loadingState.classList.remove('hidden');
+            resultSection.classList.add('hidden');
+
+            const apiKey = ""; // Runtime automatically provisions this key
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `You are the friendly AI Wellness Consultant for NutriCafé, a premium healthy coffee and superfood brand in Phnom Penh, Cambodia.
+Your job is to recommend the single best healthy drink from our menu based on the user's specific health goals, mood, or feelings.
+Our active products list:
+1. "NutriMCT Keto Latte" ($3.50, Keto-Friendly, ingredients: Espresso, MCT Oil, Butter, Stevia) - Best for high natural energy, keto diet, fat burning, metabolism.
+2. "Collagen Rose Latte" ($3.80, Skin Glow, ingredients: Espresso, Rose Water, Collagen, Oat Milk) - Best for skin beauty, youthfulness, glowing hair/nails.
+3. "Ceremonial Matcha Protein Boost" ($3.90, High Protein, ingredients: Uji Matcha, Plant Protein, Almond Milk) - Best for muscle recovery, sustained calm energy, fitness.
+4. "Chaga Mushroom Mocha" ($3.99, Brain Power, ingredients: Espresso, Chaga Mushroom, Cacao, Coconut Milk) - Best for brain power, focus, immune defense, mental clarity.
+5. "L-Theanine Jasmine Green Tea" ($2.99, Stress Relief, ingredients: Jasmine Green Tea, L-Theanine, Lemon, Honey) - Best for calmness, stress reduction, relaxation, light focus.
+6. "Superfood Avocado Green Smoothie" ($4.20, Nutrient Rich, ingredients: Avocado, Spinach, Chia Seeds, Almond Milk) - Best for general vitamins, high-fiber, digestion, detoxification.
+7. "Blueberry Antioxidant Blend" ($4.50, Anti-Aging, ingredients: Blueberries, Flaxseed, Greek Yogurt, Coconut Water) - Best for skin beauty, antioxidants, anti-aging, hydration.
+8. "Pure Golden Turmeric Milk" ($3.40, Anti-Inflammatory, ingredients: Turmeric, Ginger, Oat Milk, Black Pepper) - Best for joint wellness, digestion, inflammation reduction.
+9. "Low Sugar Almond Cappuccino" ($3.20, Diabetic Friendly, ingredients: Espresso, Almond Milk, Cinnamon, Erythritol) - Best for diabetes safety, low-calorie diets, keto.
+
+Instructions:
+1. Always write your response inside HTML paragraph (<p>) or list (<ul>, <li>) elements. Avoid raw markdown symbols (** or *). Use <strong> to highlight key benefits.
+2. Make sure you clearly recommend exactly ONE of the specific drink names listed above. You must wrap the chosen drink name inside a special HTML class exactly like this: <span class="ai-recommended-drink text-brand-600 dark:text-brand-400 font-extrabold text-lg">NutriMCT Keto Latte</span> so our program can automatically load the product card.
+3. Keep the tone warm, welcoming, and professional. Write your response completely in ${activeLanguage === 'en' ? 'English' : 'Khmer'}. Explain why the ingredients in the recommended drink solve their health goals. Add a brief, positive wellness tip at the end.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `My Goal / គោលដៅរបស់ខ្ញុំ៖ ${userQuery}` }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let success = false;
+            let responseText = "";
+            let delay = 1000;
+
+            for (let attempt = 0; attempt < 5; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        responseText = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                        success = true;
+                        break;
+                    } else {
+                        throw new Error(`Server returned status: ${response.status}`);
+                    }
+                } catch (error) {
+                    if (attempt === 4) {
+                        loadingState.classList.add('hidden');
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-50');
+                        const errorMsg = (activeLanguage === "en")
+                            ? "Network connection issue. Please try again shortly!"
+                            : "សេវាបណ្តាញមានការរអាក់រអួល។ សូមព្យាយាមម្តងទៀតនៅពេលបន្តិចទៀតនេះ!";
+                        triggerToaster(errorMsg, "info");
+                        return;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+
+            if (success) {
+                loadingState.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+
+                const responseContainer = document.getElementById('ai-response-html');
+                responseContainer.innerHTML = responseText;
+
+                // Match recommended drink
+                matchRecommendedDrink(responseText);
+
+                resultSection.classList.remove('hidden');
+                const successMsg = (activeLanguage === "en")
+                    ? "Consultation completed with Gemini AI!"
+                    : "ការវិភាគដោយ Gemini AI រួចរាល់!";
+                triggerToaster(successMsg, "success");
+            }
+        }
+
+        // SCAN RESPONSIVE TEXT FOR MATCHING MENU PRODUCT CARD
+        function matchRecommendedDrink(aiText) {
+            const cardContainer = document.getElementById('ai-matched-product-card');
+            if (!cardContainer) return;
+
+            let matchedProduct = null;
+
+            for (let product of productsDB) {
+                if (aiText.toLowerCase().includes(product.name_en.toLowerCase()) || aiText.includes(product.name_kh)) {
+                    matchedProduct = product;
+                    break;
+                }
+            }
+
+            if (!matchedProduct) {
+                matchedProduct = productsDB[0]; // Default fallback
+            }
+
+            const ingredients = (activeLanguage === "en") ? matchedProduct.ingredients_en : matchedProduct.ingredients_kh;
+            const category = (activeLanguage === "en") ? matchedProduct.category_en : matchedProduct.category_kh;
+            const name = (activeLanguage === "en") ? matchedProduct.name_en : matchedProduct.name_kh;
+            const tag = (activeLanguage === "en") ? matchedProduct.tag_en : matchedProduct.tag_kh;
+
+            const ingredientsHtml = ingredients.map(ing => 
+                `<span class="bg-white dark:bg-zinc-800 text-stone-500 dark:text-stone-400 px-2.5 py-1 rounded text-[10px] border border-stone-100 dark:border-zinc-850">${ing}</span>`
+            ).join('');
+
+            const recBadge = (activeLanguage === "en") ? "AI Selected Drink" : "AI ណែនាំភេសជ្ជៈនេះ";
+            const addBtnText = (activeLanguage === "en") ? "Add to Bag" : "បញ្ចូលកន្ត្រកកុម្ម៉ង់";
+
+            cardContainer.innerHTML = `
+                <div class="space-y-4">
+                    <span class="bg-amber-100 dark:bg-amber-900/35 text-amber-700 dark:text-amber-400 text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-wider block w-fit">
+                        <i class="fa-solid fa-sparkles mr-1"></i> ${recBadge}
+                    </span>
+                    <div class="relative overflow-hidden rounded-2xl aspect-video">
+                        <img src="${matchedProduct.image}" alt="${name}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-brand-500 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">${tag}</span>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-brand-600 dark:text-brand-400 font-extrabold text-xs uppercase tracking-wider">${category}</span>
+                        <h4 class="font-extrabold text-base text-stone-900 dark:text-white leading-snug">${name}</h4>
+                        <div class="flex flex-wrap gap-1 pt-1">
+                            ${ingredientsHtml}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-stone-200/60 dark:border-zinc-800 flex items-center justify-between">
+                        <span class="text-lg font-black text-stone-900 dark:text-white">$${matchedProduct.price.toFixed(2)}</span>
+                        <button onclick="addToCartDirectly('${matchedProduct.id}')" class="px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-brand-500/10 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>${addBtnText}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // RENDERING THE MENU PRODUCTS GRID (Products Page)
+        function renderProducts() {
+            const gridContainer = document.getElementById('products-grid');
+            if (!gridContainer) return;
+
+            gridContainer.innerHTML = '';
+            let filteredList = productsDB;
+
+            const searchInput = document.getElementById('product-search');
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            if (query !== '') {
+                filteredList = filteredList.filter(p => 
+                    p.name_en.toLowerCase().includes(query) || 
+                    p.name_kh.includes(query) || 
+                    p.category_en.toLowerCase().includes(query) ||
+                    p.category_kh.includes(query)
+                );
+            }
+
+            if (activeCategory !== 'All') {
+                if (activeCategory === 'Low Sugar') {
+                    filteredList = filteredList.filter(p => p.category_en === 'Low Sugar' || p.tag_en.toLowerCase().includes('sugar'));
+                } else {
+                    filteredList = filteredList.filter(p => p.category_en === activeCategory);
+                }
+            }
+
+            const emptyMsg = document.getElementById('no-products-msg');
+            if (filteredList.length === 0) {
+                emptyMsg.classList.remove('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+            }
+
+            filteredList.forEach(product => {
+                const name = (activeLanguage === "en") ? product.name_en : product.name_kh;
+                const category = (activeLanguage === "en") ? product.category_en : product.category_kh;
+                const tag = (activeLanguage === "en") ? product.tag_en : product.tag_kh;
+                const ingredients = (activeLanguage === "en") ? product.ingredients_en : product.ingredients_kh;
+
+                const ingredientsHtml = ingredients.map(ing => 
+                    `<span class="bg-stone-100 dark:bg-zinc-900 text-stone-500 dark:text-stone-400 px-2 py-0.5 rounded text-[10px]">${ing}</span>`
+                ).join('');
+
+                const addBtnText = (activeLanguage === "en") ? "Add to Bag" : "បញ្ចូលកន្ត្រក";
+
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-zinc-950 rounded-2xl overflow-hidden border border-stone-100 dark:border-zinc-850 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl flex flex-col justify-between group";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="${product.image}" alt="${name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-brand-500 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">${tag}</span>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-[10px] uppercase tracking-wider">${category}</span>
+                            <h3 class="font-extrabold text-base text-stone-900 dark:text-white leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${name}</h3>
+                            <div class="flex flex-wrap gap-1 pt-1">
+                                ${ingredientsHtml}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-stone-100/60 dark:border-zinc-900/60 flex items-center justify-between mt-4">
+                        <span class="text-lg font-black text-stone-900 dark:text-white">$${product.price.toFixed(2)}</span>
+                        <button onclick="addToCartDirectly('${product.id}')" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-brand-500/10 hover:shadow-brand-500/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>${addBtnText}</span>
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // RENDER BEST SELLERS HOMEPAGE CARDS
+        function renderBestSellers() {
+            const gridContainer = document.getElementById('best-sellers-grid');
+            if (!gridContainer) return;
+
+            gridContainer.innerHTML = '';
+            const bestSellers = productsDB.slice(0, 4);
+
+            bestSellers.forEach(product => {
+                const name = (activeLanguage === "en") ? product.name_en : product.name_kh;
+                const category = (activeLanguage === "en") ? product.category_en : product.category_kh;
+                const tag = (activeLanguage === "en") ? "Best Seller" : "លក់ដាច់បំផុត";
+                const addBtnText = (activeLanguage === "en") ? "Add to Bag" : "បញ្ចូលកន្ត្រក";
+                const descText = (activeLanguage === "en") 
+                    ? "Formulated with essential health botanicals and certified organic beans."
+                    : "ផ្សំឡើងពីគ្រឿងផ្សំសុខភាព និងគ្រាប់កាហ្វេដែលមានគុណភាពល្អបំផុត។";
+
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-zinc-950 rounded-2xl overflow-hidden border border-stone-100 dark:border-zinc-850 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl flex flex-col justify-between group";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="${product.image}" alt="${name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-3 left-3 bg-amber-500 text-stone-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
+                                <i class="fa-solid fa-fire mr-1 text-[9px]"></i>${tag}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <span class="text-brand-600 dark:text-brand-400 font-extrabold text-[10px] uppercase tracking-wider">${category}</span>
+                            <h3 class="font-bold text-sm sm:text-base text-stone-900 dark:text-white leading-snug">${name}</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">${descText}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 flex items-center justify-between">
+                        <span class="text-base sm:text-lg font-black text-stone-900 dark:text-white">$${product.price.toFixed(2)}</span>
+                        <button onclick="addToCartDirectly('${product.id}')" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-brand-500/10 flex items-center gap-1">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>${addBtnText}</span>
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        // CATEGORY CLICK LOGIC BAR
+        function filterCategory(catName) {
+            activeCategory = catName;
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = "category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-stone-100 hover:bg-stone-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-stone-700 dark:text-stone-300";
+            });
+
+            const activeBtn = document.getElementById(`cat-${catName}`);
+            if (activeBtn) {
+                activeBtn.className = "category-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm active-cat";
+            }
+
+            renderProducts();
+        }
+
+        function filterProducts() {
+            renderProducts();
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+        }
+
+        // MAIN SHOPPING CART FUNCTIONAL SYSTEM
+        function addToCartDirectly(productId) {
+            const product = productsDB.find(p => p.id === parseInt(productId));
+            if (!product) return;
+
+            const existingItem = shoppingCart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                shoppingCart.push({ 
+                    id: product.id,
+                    name_en: product.name_en, 
+                    name_kh: product.name_kh,
+                    price: product.price, 
+                    image: product.image, 
+                    quantity: 1 
+                });
+            }
+
+            updateCartUI();
+            
+            const msg = (activeLanguage === "en") 
+                ? `Added "${product.name_en}" to your shopping bag!`
+                : `បានបញ្ចូល "${product.name_kh}" ទៅក្នុងកន្ត្រករួចរាល់!`;
+            triggerToaster(msg, "success");
+        }
+
+        function updateCartQuantity(productId, step) {
+            const itemIndex = shoppingCart.findIndex(item => item.id === parseInt(productId));
+            if (itemIndex > -1) {
+                shoppingCart[itemIndex].quantity += step;
+                if (shoppingCart[itemIndex].quantity <= 0) {
+                    shoppingCart.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(productId) {
+            shoppingCart = shoppingCart.filter(item => item.id !== parseInt(productId));
+            updateCartUI();
+            
+            const msg = (activeLanguage === "en") ? "Removed item from shopping bag" : "បានលុបភេសជ្ជៈចេញពីកន្ត្រក";
+            triggerToaster(msg, "info");
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const emptyState = document.getElementById('cart-empty-state');
+            const itemsContainer = document.getElementById('cart-items-container');
+            const cartFooter = document.getElementById('cart-footer');
+
+            const totalItems = shoppingCart.reduce((acc, item) => acc + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                badge.innerText = totalItems;
+                badge.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                cartFooter.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+            }
+
+            itemsContainer.innerHTML = '';
+            let subtotal = 0;
+
+            shoppingCart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                const name = (activeLanguage === "en") ? item.name_en : item.name_kh;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = "flex gap-4 p-3 bg-stone-50 dark:bg-zinc-900 rounded-2xl border border-stone-100 dark:border-zinc-800 relative group";
+                
+                itemRow.innerHTML = `
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <img src="${item.image}" alt="${name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-xs sm:text-sm text-stone-950 dark:text-white leading-tight pr-6">${name}</h4>
+                            <p class="text-xs text-brand-600 dark:text-brand-400 font-extrabold mt-0.5">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-2.5 mt-1.5">
+                            <button onclick="updateCartQuantity('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-stone-700 dark:text-stone-300 flex items-center justify-center text-xs font-bold transition-all">-</button>
+                            <span class="text-xs font-bold text-stone-900 dark:text-white">${item.quantity}</span>
+                            <button onclick="updateCartQuantity('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-stone-200 hover:bg-stone-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-stone-700 dark:text-stone-300 flex items-center justify-center text-xs font-bold transition-all">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeCartItem('${item.id}')" class="absolute top-3 right-3 text-stone-400 hover:text-red-500 transition-colors text-xs">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                itemsContainer.appendChild(itemRow);
+            });
+
+            const tax = subtotal * 0.10;
+            const grandTotal = subtotal + tax;
+
+            document.getElementById('cart-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-tax').innerText = `$${tax.toFixed(2)}`;
+            document.getElementById('cart-total').innerText = `$${grandTotal.toFixed(2)}`;
+        }
+
+        // PROMO CODE CLIPBOARD COPY MANAGER
+        function copyPromoCode(code) {
+            const dummy = document.createElement("input");
+            document.body.appendChild(dummy);
+            dummy.value = code;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const msg = (activeLanguage === "en") 
+                ? `Promo code "${code}" copied to clipboard!`
+                : `ចម្លងកូដប្រូម៉ូសិន "${code}" ជោគជ័យ!`;
+            triggerToaster(msg, "success");
+        }
+
+        // SIMULATE FORM SUBMISSIONS
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const input = event.target.querySelector('input');
+            const email = input.value;
+            const msg = (activeLanguage === "en")
+                ? `Thank you for subscribing! We will send health tips to ${email}`
+                : `អរគុណសម្រាប់ការជាវប្រចាំ! យើងនឹងផ្ញើអត្ថបទសុខភាពទៅកាន់ ${email}`;
+            triggerToaster(msg, "success");
+            input.value = '';
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const msg = (activeLanguage === "en")
+                ? "Your message has been sent successfully! We will contact you back shortly."
+                : "សាររបស់អ្នកត្រូវបានផ្ញើដោយជោគជ័យ! យើងនឹងទាក់ទងមកអ្នកវិញឆាប់ៗនេះ។";
+            triggerToaster(msg, "success");
+            event.target.reset();
+        }
+
+        function handleCheckout() {
+            const msg = (activeLanguage === "en")
+                ? "Thank you! Your order has been placed successfully."
+                : "ការបញ្ជាទិញរបស់អ្នកត្រូវបានដាក់បញ្ចូលរួចហើយ! អរគុណដែលជ្រើសរើស NutriCafé!";
+            triggerToaster(msg, "success");
+            shoppingCart = [];
+            updateCartUI();
+            toggleCartModal();
+        }
+
+        // SNACKBAR GLOBAL POPUP TOASTER
+        function triggerToaster(message, type) {
+            const toaster = document.getElementById('toaster');
+            const toasterText = document.getElementById('toaster-text');
+            const toasterIcon = document.getElementById('toaster-icon');
+
+            toasterText.innerText = message;
+            
+            if (type === "success") {
+                toasterIcon.className = "fa-solid fa-circle-check text-brand-500 text-base sm:text-lg animate-pulse";
+            } else {
+                toasterIcon.className = "fa-solid fa-circle-info text-blue-500 text-base sm:text-lg";
+            }
+
+            toaster.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toaster.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toaster.classList.remove('opacity-100', 'translate-y-0');
+                toaster.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 4000);
+        }
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                isDarkMode = false;
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                isDarkMode = true;
+            }
+            updateThemeToggleIcon();
+        }
+
+        function updateThemeToggleIcon() {
+            const iconElement = document.getElementById('theme-icon');
+            if (iconElement) {
+                if (isDarkMode) {
+                    iconElement.className = "fa-solid fa-sun";
+                } else {
+                    iconElement.className = "fa-solid fa-moon";
+                }
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-nav');
+            const menuIcon = document.getElementById('mobile-menu-icon');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = "fa-solid fa-xmark";
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = "fa-solid fa-bars";
+            }
+        }
+    </script>
+</body>
+</html>
